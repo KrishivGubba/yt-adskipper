@@ -18,10 +18,10 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
     if (request.action === 'yVid') {
         console.log('YouTube video detected - yVid action');
-        var adShowing = isYouTubeAdShowing(DIV_CLASS_NAME_OF_AD);
+        checker();
     } else if (request.action === 'yVidChange') {
         console.log('YouTube URL change was detected');
-        var adShowing = isYouTubeAdShowing(DIV_CLASS_NAME_OF_AD);
+        checker();
     } else if (request.action === 'test') {
         console.log('Test message received in content script');
     }
@@ -39,6 +39,36 @@ function trySkipAd() {
     skipBtn.click();
     console.log("👉 Skipped the ad!");
   }
+}
+
+function checker(){
+    if (window.location.href.includes('youtube.com/watch?v=')) {
+        const video = document.querySelector('video');
+        const adShowing = isYouTubeAdShowing(DIV_CLASS_NAME_OF_AD);
+    
+        if (adShowing) {
+          console.log("💥 Ad is showing");
+    
+          // Save original playbackRate once
+          if (video && adSpeedInterval === null) {
+            originalRate = video.playbackRate;
+            video.playbackRate = 5.0;
+            console.log("⚡ Set to 5x");
+    
+            adSpeedInterval = setInterval(() => {
+              trySkipAd();
+    
+              const stillAd = isYouTubeAdShowing(DIV_CLASS_NAME_OF_AD);
+              if (!stillAd && video) {
+                clearInterval(adSpeedInterval);
+                adSpeedInterval = null;
+                video.playbackRate = originalRate;
+                console.log("✅ Ad over. Restored to", originalRate, "x");
+              }
+            }, 700);
+          }
+        }
+      }
 }
 
 setInterval(() => {
