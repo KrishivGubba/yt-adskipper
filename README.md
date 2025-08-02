@@ -8,6 +8,10 @@ A simple Chrome extension that displays a "Hello World" popup with an interactiv
 - Interactive button with click counter
 - Persistent storage of click count
 - Smooth animations and hover effects
+- Content script that runs on all web pages
+- Background script for extension lifecycle management
+- Page visit tracking and statistics
+- Welcome notification on installation
 
 ## Installation
 
@@ -31,6 +35,8 @@ ad-skipper/
 ├── popup.html        # Popup interface
 ├── popup.css         # Styling
 ├── popup.js          # Interactive functionality
+├── content.js        # Content script (runs on web pages)
+├── background.js     # Background script (service worker)
 ├── icons/            # Extension icons (placeholder)
 └── README.md         # This file
 ```
@@ -50,4 +56,7 @@ The extension currently uses placeholder icons. You can replace the icon files i
 
 ## Permissions
 
-This extension requires the `storage` permission to save the click counter between sessions. 
+This extension requires the following permissions:
+- `storage`: To save the click counter and statistics between sessions
+- `notifications`: To show welcome notification on installation
+- `tabs`: To track page visits and access tab information 
